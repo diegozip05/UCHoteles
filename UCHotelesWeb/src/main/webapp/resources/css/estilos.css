@@ -1,0 +1,77 @@
+/* Estilos basicos de UCHoteles */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef2f7;
+    color: #333;
+    margin: 0;
+    padding: 30px;
+}
+
+/* Caja blanca en el centro donde va todo */
+.contenedor {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+h1 {
+    color: #1a4fa0;
+}
+
+/* Pie de pagina */
+.pie {
+    color: green;
+    font-size: 14px;
+}
+
+/* Tablas de hoteles y de disponibilidad */
+.tabla {
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+.tabla th {
+    background-color: #1a4fa0;
+    color: white;
+    padding: 8px 12px;
+}
+
+.tabla td {
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+}
+
+/* Casillas de texto y desplegables */
+input[type="text"], select {
+    padding: 5px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}
+
+/* Botones */
+input[type="submit"] {
+    background-color: #1a4fa0;
+    color: white;
+    border: none;
+    padding: 7px 15px;
+    border-radius: 4px;
+    margin: 10px 5px 0 0;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background-color: #123a75;
+}
+
+/* Mensajes de error */
+.errores {
+    color: #b00020;
+    background-color: #fde8e8;
+    padding: 10px 15px;
+    border-radius: 4px;
+    list-style: none;
+}

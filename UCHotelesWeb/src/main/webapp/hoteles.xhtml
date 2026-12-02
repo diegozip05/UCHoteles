@@ -26,7 +26,7 @@
                 </h:inputText>
             </h:panelGrid>
 
-            <h:dataTable value="#{reservaBean.hoteles}" var="hotel" border="1">
+            <h:dataTable value="#{reservaBean.hoteles}" var="hotel" styleClass="tabla">
                 <h:column>
                     <f:facet name="header">Hotel</f:facet>
                     #{hotel.nombre}

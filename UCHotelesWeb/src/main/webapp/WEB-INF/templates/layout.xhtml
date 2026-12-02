@@ -8,17 +8,20 @@
 <h:head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
     <title>UCHoteles</title>
+    <h:outputStylesheet name="css/estilos.css"/>
 </h:head>
 
 <h:body>
-    <h1 style="color:blue"><ui:insert name="titulo"/></h1>
+    <div class="contenedor">
+        <h1><ui:insert name="titulo"/></h1>
 
-    <!-- Aqui salen los mensajes de error de todas las paginas -->
-    <h:messages style="color:red"/>
+        <!-- Aqui salen los mensajes de error de todas las paginas -->
+        <h:messages styleClass="errores"/>
 
-    <ui:insert name="contenido"/>
+        <ui:insert name="contenido"/>
 
-    <hr/>
-    <h3 style="color:green">Procesos de la Ingeniería Software</h3>
+        <hr/>
+        <h3 class="pie">Procesos de la Ingeniería Software</h3>
+    </div>
 </h:body>
 </html>
