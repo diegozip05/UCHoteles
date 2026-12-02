@@ -7,6 +7,12 @@
 
     <display-name>UCHotelesWeb</display-name>
 
+    <!-- El estado de cada pagina se guarda en el navegador, asi no falla al redesplegar -->
+    <context-param>
+        <param-name>jakarta.faces.STATE_SAVING_METHOD</param-name>
+        <param-value>client</param-value>
+    </context-param>
+
     <welcome-file-list>
         <welcome-file>index.xhtml</welcome-file>
     </welcome-file-list>

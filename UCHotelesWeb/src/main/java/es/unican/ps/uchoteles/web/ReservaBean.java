@@ -1,8 +1,10 @@
 package es.unican.ps.uchoteles.web;
 
 import es.unican.ps.uchoteles.common.businesslayer.IConsultaHoteles;
+import es.unican.ps.uchoteles.common.domain.Habitacion;
 import es.unican.ps.uchoteles.common.domain.Hotel;
 import es.unican.ps.uchoteles.common.exceptions.DataAccessException;
+import es.unican.ps.uchoteles.common.exceptions.OperacionNoValidaException;
 import jakarta.ejb.EJB;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
@@ -13,6 +15,7 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Backing bean de Reservar. Es de sesion para que no se pierdan los datos
@@ -33,6 +36,10 @@ public class ReservaBean implements Serializable {
     private List<Hotel> hoteles = new ArrayList<>();
     private LocalDate entrada;
     private LocalDate salida;
+
+    // Datos de Disponibilidad de habitaciones
+    private Hotel hotelElegido;
+    private List<FilaDisponibilidad> filas = new ArrayList<>();
 
     // Boton Buscar: busca por nombre y, si no hay nombre, por localidad
     public String buscar() {
@@ -62,6 +69,30 @@ public class ReservaBean implements Serializable {
         return "hoteles.xhtml";
     }
 
+    // Boton "ver Disponibilidad" de cada hotel de la lista
+    public String verDisponibilidad(Hotel hotel) {
+        hotelElegido = hotel;
+        filas = new ArrayList<>();
+        try {
+            Map<Habitacion, Integer> libres = consultaHoteles.consultarDisponibilidad(hotel, entrada, salida);
+            for (Habitacion habitacion : libres.keySet()) {
+                filas.add(new FilaDisponibilidad(habitacion, libres.get(habitacion)));
+            }
+        } catch (OperacionNoValidaException e) {
+            mostrarError(e.getMessage());
+            return null;
+        } catch (DataAccessException e) {
+            mostrarError("Error en acceso a datos");
+            return null;
+        }
+        return "disponibilidad.xhtml";
+    }
+
+    // Boton Volver: vuelve a la lista de hoteles
+    public String volver() {
+        return "hoteles.xhtml";
+    }
+
     // Boton Inicio: vuelve a la primera pagina y borra todo
     public String inicio() {
         nombreHotel = null;
@@ -69,6 +100,8 @@ public class ReservaBean implements Serializable {
         hoteles = new ArrayList<>();
         entrada = null;
         salida = null;
+        hotelElegido = null;
+        filas = new ArrayList<>();
         return "index.xhtml";
     }
 
@@ -111,5 +144,13 @@ public class ReservaBean implements Serializable {
 
     public void setSalida(LocalDate salida) {
         this.salida = salida;
+    }
+
+    public Hotel getHotelElegido() {
+        return hotelElegido;
+    }
+
+    public List<FilaDisponibilidad> getFilas() {
+        return filas;
     }
 }

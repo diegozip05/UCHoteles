@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <ui:composition template="/WEB-INF/templates/layout.xhtml">
+
+        <ui:define name="titulo">Disponibilidad de habitaciones</ui:define>
+
+        <ui:define name="contenido">
+            <h:form id="disponibilidad">
+                <p>Hotel #{reservaBean.hotelElegido.nombre}</p>
+
+                <h:dataTable value="#{reservaBean.filas}" var="fila" border="1">
+                    <h:column>
+                        <f:facet name="header">Tipo Habitación</f:facet>
+                        #{fila.habitacion.tipo}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Disponibles</f:facet>
+                        #{fila.libres}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Precio por noche</f:facet>
+                        #{fila.habitacion.precioPorNoche}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Número de habitaciones</f:facet>
+                        <h:inputText value="#{fila.numero}" size="3"/>
+                    </h:column>
+                </h:dataTable>
+
+                <h:commandButton id="volver" value="Volver" action="#{reservaBean.volver}" immediate="true"/>
+            </h:form>
+        </ui:define>
+
+    </ui:composition>
+</html>

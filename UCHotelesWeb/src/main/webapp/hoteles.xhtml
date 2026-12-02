@@ -43,6 +43,10 @@
                     <f:facet name="header">Categoría</f:facet>
                     #{hotel.categoria}
                 </h:column>
+                <h:column>
+                    <h:commandButton value="ver Disponibilidad"
+                                     action="#{reservaBean.verDisponibilidad(hotel)}"/>
+                </h:column>
             </h:dataTable>
 
             <!-- immediate="true" para que no pida las fechas al volver al inicio -->
