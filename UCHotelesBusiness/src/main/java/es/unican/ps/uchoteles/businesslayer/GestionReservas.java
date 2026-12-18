@@ -8,6 +8,9 @@ import es.unican.ps.uchoteles.common.daolayer.IReservasDAO;
 import es.unican.ps.uchoteles.common.domain.*;
 import es.unican.ps.uchoteles.common.exceptions.DataAccessException;
 import es.unican.ps.uchoteles.common.exceptions.OperacionNoValidaException;
+import jakarta.annotation.security.DeclareRoles;
+import jakarta.annotation.security.PermitAll;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Local;
 import jakarta.ejb.Stateless;
@@ -26,6 +29,8 @@ import java.util.Map;
  */
 @Stateless
 @Local({IGestionReservas.class, IConsultaReservasHotel.class})
+@DeclareRoles("GERENTE")
+@PermitAll
 public class GestionReservas implements IGestionReservas, IConsultaReservasHotel {
 
     /** Días que tienen que faltar como mínimo para la entrada para poder cancelar una reserva. */
@@ -44,6 +49,7 @@ public class GestionReservas implements IGestionReservas, IConsultaReservasHotel
     private IConsultaHoteles consultaHoteles;
 
     /** {@inheritDoc} */
+    @RolesAllowed("GERENTE")
     @Override
     public List<Reserva> consultarReservasHotel(String nombreHotel)
             throws DataAccessException, OperacionNoValidaException {

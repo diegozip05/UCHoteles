@@ -7,6 +7,9 @@ import es.unican.ps.uchoteles.common.daolayer.IReservasDAO;
 import es.unican.ps.uchoteles.common.domain.*;
 import es.unican.ps.uchoteles.common.exceptions.DataAccessException;
 import es.unican.ps.uchoteles.common.exceptions.OperacionNoValidaException;
+import jakarta.annotation.security.DeclareRoles;
+import jakarta.annotation.security.PermitAll;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Local;
 import jakarta.ejb.Stateless;
@@ -23,6 +26,8 @@ import java.util.Map;
  */
 @Stateless
 @Local({IConsultaHoteles.class, IGestionHoteles.class})
+@DeclareRoles("GERENTE")
+@PermitAll
 public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
 
     /** Acceso a los datos de los hoteles. */
@@ -117,6 +122,7 @@ public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
     }
 
     /** {@inheritDoc} */
+    @RolesAllowed("GERENTE")
     @Override
     public Hotel consultarHotel(String nombre) throws DataAccessException, OperacionNoValidaException {
         Hotel hotel = hotelesDAO.hotelPorNombre(nombre);
@@ -127,6 +133,7 @@ public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
     }
 
     /** {@inheritDoc} */
+    @RolesAllowed("GERENTE")
     @Override
     public Hotel modificarHabitaciones(Hotel hotel, List<Habitacion> habitaciones)
             throws DataAccessException, OperacionNoValidaException {
@@ -148,6 +155,7 @@ public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
     }
 
     /** {@inheritDoc} */
+    @RolesAllowed("GERENTE")
     @Override
     public Hotel anhadirTipoHabitacion(Hotel hotel, Habitacion habitacion)
             throws DataAccessException, OperacionNoValidaException {
@@ -161,6 +169,7 @@ public class GestionHoteles implements IConsultaHoteles, IGestionHoteles {
     }
 
     /** {@inheritDoc} */
+    @RolesAllowed("GERENTE")
     @Override
     public Hotel eliminarTipoHabitacion(Hotel hotel, TipoHabitacion tipo)
             throws DataAccessException, OperacionNoValidaException {
